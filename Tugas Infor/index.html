@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arsip Penjaga Waktu · Reverse: 1999</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-mark"><span>⌛</span></div>
+      ARSIP PENJAGA WAKTU
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Beranda</a></li>
+      <li><a href="#tier-section">Peringkat</a></li>
+      <li><a href="#chars-section">Arcanist</a></li>
+      <li><a href="tentang.html">Tentang</a></li>
+    </ul>
+    <div class="nav-kanan">
+      <input class="nav-cari" type="text" placeholder="Cari arcanist…" id="navCari">
+      <div id="tombolAuth">
+        <a href="login/index.html" class="tombol-login">Masuk</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-deko"></div>
+  <div class="hero-konten">
+    <div class="hero-kiri">
+      <div class="hero-label">Basis Data Reverse: 1999</div>
+      <h1 class="hero-judul">Badai Selalu <em>Diingat</em></h1>
+      <p class="hero-sub">Daftar peringkat lengkap, panduan arcanist, dan rekomendasi build. Temukan setiap arcanist sebelum waktu menghapus mereka.</p>
+      <div class="hero-statistik">
+        <div class="hero-stat"><div class="angka" id="totalJumlah">—</div><div class="label">Arcanist</div></div>
+        <div class="hero-stat"><div class="angka">6</div><div class="label">Nafas</div></div>
+        <div class="hero-stat"><div class="angka">3.7</div><div class="label">Versi Terkini</div></div>
+      </div>
+      <div class="hero-cari">
+        <input type="text" placeholder="Cari arcanist mana saja…" id="heroCari">
+        <button onclick="document.getElementById('chars-section').scrollIntoView({behavior:'smooth'})">Cari</button>
+      </div>
+      <div class="hero-nafas" id="heroNafas"></div>
+    </div>
+    <div class="hero-kanan">
+      <div class="bingkai-seni">
+        <div class="bingkai-border"></div>
+        <div class="bingkai-dalam">
+          <div class="featured-bg"></div>
+          <div class="featured-glow"></div>
+          <div class="featured-char-visual">
+            <div class="featured-awal" id="featuredAwal">R</div>
+          </div>
+          <div class="featured-tier-badge">S</div>
+          <div class="featured-info">
+            <div class="featured-badge">★ Bintang · 6★</div>
+            <div class="featured-nama" id="featuredNama">Regulus</div>
+            <div class="featured-peran">Mental DPS · Arcanist Unggulan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TIER LIST ══ -->
+<div id="tier-section" class="bagian">
+  <div class="bagian-kepala">
+    <div>
+      <div class="bagian-judul">Daftar <span>Peringkat</span></div>
+      <div class="bagian-sub">Performa keseluruhan dalam semua konten</div>
+    </div>
+    <select id="filterPeran" class="pilih-peran">
+      <option value="semua">Semua Peran</option>
+      <option value="dps">DPS</option>
+      <option value="sub-dps">Sub-DPS</option>
+      <option value="sustain">Sustain</option>
+      <option value="support">Support</option>
+    </select>
+  </div>
+
+  <!-- Tab Kategori Peran -->
+  <div class="tab-peran" id="tabPeran">
+    <button class="tab-btn aktif" data-tab="dps">⚔ DPS</button>
+    <button class="tab-btn" data-tab="sub-dps">🗡 Sub-DPS</button>
+    <button class="tab-btn" data-tab="sustain">💊 Sustain</button>
+    <button class="tab-btn" data-tab="support">✦ Support</button>
+  </div>
+
+  <div id="tabelTier"></div>
+</div>
+
+<!-- ══ KARAKTER ══ -->
+<div class="bagian" id="chars-section">
+  <div class="bagian-kepala">
+    <div>
+      <div class="bagian-judul">Daftar <span>Arcanist</span></div>
+      <div class="bagian-sub" id="jumlahKarakter">Memuat…</div>
+    </div>
+  </div>
+
+  <div class="filter-wrap">
+    <div class="filter-grup">
+      <span class="filter-label">Nafas</span>
+      <button class="filter-btn aktif" data-afl="semua">Semua</button>
+      <button class="filter-btn" data-afl="Star">Bintang</button>
+      <button class="filter-btn" data-afl="Plant">Tanaman</button>
+      <button class="filter-btn" data-afl="Mineral">Mineral</button>
+      <button class="filter-btn" data-afl="Beast">Binatang</button>
+      <button class="filter-btn" data-afl="Spirit">Roh</button>
+      <button class="filter-btn" data-afl="Intellect">Intelek</button>
+    </div>
+    <div class="filter-pemisah"></div>
+    <div class="filter-grup">
+      <span class="filter-label">Kejarangan</span>
+      <button class="filter-btn aktif" data-rar="semua">Semua</button>
+      <button class="filter-btn" data-rar="6">6★</button>
+      <button class="filter-btn" data-rar="5">5★</button>
+      <button class="filter-btn" data-rar="4">4★</button>
+    </div>
+    <input type="text" class="filter-cari" id="gridCari" placeholder="Cari arcanist…">
+  </div>
+
+  <div class="grid-karakter" id="gridKarakter"></div>
+</div>
+
+<!-- ══ BANNER ══ -->
+<div class="bagian-banner" id="banner-section">
+  <div class="bagian bagian-banner-dalam">
+    <div class="bagian-kepala">
+      <div class="bagian-judul">Banner <span>Resonansi</span></div>
+      <div class="banner-kanan">
+        <div class="warp-judul">Ulang Tahun ke-3</div>
+        <div class="warp-rate">Rate 0.7% · Jaminan 80 tarikan</div>
+        <div class="hitung-mundur" id="hitungMundur">29:23:59:12</div>
+        <div class="cd-label">Sisa hari</div>
+        <a href="https://re1999.bluepoch.com/en/" target="_blank" class="tombol-warp">✦ Resonansi Sekarang</a>
+      </div>
+    </div>
+    <div class="banner-karakter">
+      <div class="banner-char featured" onclick="bukaModal('Aleph')">
+        <div class="banner-char-seni"><span style="font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;font-style:italic;color:var(--intelek);">A</span></div>
+        <div class="banner-char-nama">Aleph</div>
+        <div class="banner-char-info">6★ Intelek · Mental</div>
+        <div class="banner-char-tag tag-rateup">Rate-Up</div>
+      </div>
+      <div class="banner-char featured" onclick="bukaModal('Yangyue')">
+        <div class="banner-char-seni"><span style="font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;font-style:italic;color:var(--intelek);">Y</span></div>
+        <div class="banner-char-nama">Yangyue</div>
+        <div class="banner-char-info">6★ Intelek · Mental</div>
+        <div class="banner-char-tag tag-rateup">Rate-Up</div>
+      </div>
+      <div class="banner-char" onclick="bukaModal('Coppelia')">
+        <div class="banner-char-seni"><span style="font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;font-style:italic;color:var(--roh);">C</span></div>
+        <div class="banner-char-nama">Coppelia</div>
+        <div class="banner-char-info">6★ Roh · Realitas</div>
+        <div class="banner-char-tag tag-free">✦ GRATIS</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ VIDEO & MAPS ══ -->
+<div class="bagian">
+  <div class="bagian-kepala">
+    <div class="bagian-judul">Media & <span>Lokasi</span></div>
+  </div>
+  <div class="grid-media">
+    <div class="media-kotak">
+      <h3 class="media-judul">Video Panduan</h3>
+      <!-- GANTI dengan embed YouTube kamu sendiri -->
+      <div class="iframe-wrap">
+        <iframe width="100%" height="315"
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+          title="Video Panduan Reverse 1999"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+    <div class="media-kotak">
+      <h3 class="media-judul">Lokasi Sekolah</h3>
+      <!-- GANTI dengan embed Google Maps lokasi kamu -->
+      <div class="iframe-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.899581696843!2d110.3928100740499!3d-7.800455306955081!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a57669d43fe55%3A0x75fae1bb400d4da5!2sSMA%20Negeri%208%20Yogyakarta!5e0!3m2!1sid!2sid!4v1778126595811!5m2!1sid!2sid"
+          width="100%" height="315"
+          style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-dalam">
+    <div class="footer-logo">ARSIP PENJAGA WAKTU · REVERSE: 1999</div>
+    <div class="footer-tautan">
+      <a href="#tier-section">Peringkat</a>
+      <a href="#chars-section">Arcanist</a>
+      <a href="tentang.html">Tentang</a>
+      <a href="https://re1999.bluepoch.com/en/" target="_blank">Situs Resmi</a>
+    </div>
+    <div class="footer-hak">
+      Buatan penggemar · Tidak berafiliasi dengan Bluepoch<br>
+      Hak Cipta © Dibuat oleh <strong>[Nama Kamu]</strong>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ MODAL KARAKTER ══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="tutupModalLuar(event)">
+  <div class="modal" id="modal">
+    <div class="modal-tutup" onclick="tutupModal()">✕</div>
+    <div class="modal-hero" id="modalHero">
+      <div class="modal-seni" id="modalSeni">
+        <div class="modal-glow"></div>
+        <div class="modal-awal" id="modalAwal"></div>
+      </div>
+      <div class="modal-tier-tampil" id="modalTierTampil">
+        <div class="modal-tier-huruf" id="modalTierHuruf"></div>
+        <div class="modal-tier-label">Tier</div>
+      </div>
+      <div class="modal-info">
+        <div class="modal-alis" id="modalAlis"></div>
+        <div class="modal-nama" id="modalNama"></div>
+        <div class="modal-lencana" id="modalLencana"></div>
+        <div class="modal-desc" id="modalDesc"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-judul-bagian">Statistik Dasar</div>
+      <div class="stat-grid" id="modalStat"></div>
+      <div class="modal-judul-bagian">Kemampuan</div>
+      <div class="daftar-keahlian" id="modalKeahlian"></div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

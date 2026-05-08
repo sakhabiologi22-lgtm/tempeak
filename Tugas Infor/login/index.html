@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk · Arsip Penjaga Waktu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="latar-halaman"></div>
+
+<div class="wadah-auth">
+
+  <!-- Logo -->
+  <a href="../index.html" class="logo-auth">
+    <div class="logo-mark"><span>⌛</span></div>
+    <span>ARSIP PENJAGA WAKTU</span>
+  </a>
+
+  <!-- Panel -->
+  <div class="panel-auth">
+    <div class="panel-ornamen"></div>
+
+    <!-- Tab Masuk / Daftar -->
+    <div class="tab-auth">
+      <button class="tab-auth-btn aktif" id="tabMasuk" onclick="tampilMasuk()">Masuk</button>
+      <button class="tab-auth-btn" id="tabDaftar" onclick="tampilDaftar()">Daftar</button>
+    </div>
+
+    <!-- Formulir Masuk -->
+    <div id="formMasukWrap">
+      <h2 class="judul-form">Selamat Datang Kembali</h2>
+      <p class="sub-form">Masuk untuk melanjutkan petualanganmu</p>
+
+      <div id="pesanMasuk" class="pesan" style="display:none;"></div>
+
+      <div id="loginForm">
+        <div class="grup-input">
+          <label class="label-input" for="username">Nama Pengguna</label>
+          <input type="text" id="username" name="username" class="kolom-input" placeholder="Masukkan nama pengguna" required>
+        </div>
+        <div class="grup-input">
+          <label class="label-input" for="password">Kata Sandi</label>
+          <input type="password" id="password" name="password" class="kolom-input" placeholder="Masukkan kata sandi" required>
+        </div>
+        <button class="tombol-submit" onclick="lakukanMasuk()">
+          <span id="labelMasuk">Masuk</span>
+        </button>
+      </div>
+
+      <div class="pemisah-auth"><span>atau</span></div>
+      <p class="info-auth">Belum punya akun? <a href="#" onclick="tampilDaftar()">Daftar sekarang</a></p>
+    </div>
+
+  
+<div id="formDaftarWrap" style="display:none;">
+
+  <h2 class="judul-form">Buat Akun Baru</h2>
+  <p class="sub-form">
+    Bergabunglah dengan Arsip Penjaga Waktu
+  </p>
+
+  <div
+    id="pesanDaftar"
+    class="pesan"
+    style="display:none;"
+  ></div>
+
+  <div id="registerForm">
+
+    <div class="grup-input">
+      <label
+        class="label-input"
+        for="regUsername"
+      >
+        Nama Pengguna
+      </label>
+
+      <input
+        type="text"
+        id="regUsername"
+        name="username"
+        class="kolom-input"
+        placeholder="Pilih nama pengguna"
+        required
+      >
+    </div>
+
+    <div class="grup-input">
+      <label
+        class="label-input"
+        for="regPassword"
+      >
+        Kata Sandi
+      </label>
+
+      <input
+        type="password"
+        id="regPassword"
+        name="password"
+        class="kolom-input"
+        placeholder="Buat kata sandi"
+        required
+      >
+    </div>
+
+    <button
+      type="button"
+      class="tombol-submit"
+      onclick="lakukanDaftar()"
+    >
+      <span id="labelDaftar">Daftar</span>
+    </button>
+
+  </div>
+
+  <div class="pemisah-auth">
+    <span>atau</span>
+  </div>
+
+  <p class="info-auth">
+    Sudah punya akun?
+    <a href="#" onclick="tampilMasuk()">
+      Masuk di sini
+    </a>
+  </p>
+
+</div>
+    <button
+  type="button"
+  class="tombol-submit"
+  onclick="lakukanMasuk()"
+>
+  <span id="labelMasuk">Masuk</span>
+</button>
+  </div>
+
+  <div class="pemisah-auth">
+    <span>atau</span>
+  </div>
+
+  <p class="info-auth">
+    Sudah punya akun?
+    <a href="#" onclick="tampilMasuk()">
+      Masuk di sini
+    </a>
+  </p>
+</div>
+
+  <!-- Petunjuk akun demo -->
+  <div class="kartu-demo">
+    <div class="demo-judul">✦ Akun Demo</div>
+    <div class="demo-baris"><span>Pengguna:</span> <code>heri</code> / <code>123</code></div>
+    <div class="demo-baris"><span>Admin:</span> <code>admin</code> / <code>123</code></div>
+  </div>
+
+</div>
+
+<script src="js/login.js"></script>
+<script src="js/register.js"></script>
+
+<script>
+function tampilMasuk() {
+  document.getElementById('formMasukWrap').style.display = '';
+  document.getElementById('formDaftarWrap').style.display = 'none';
+  document.getElementById('tabMasuk').classList.add('aktif');
+  document.getElementById('tabDaftar').classList.remove('aktif');
+}
+function tampilDaftar() {
+  document.getElementById('formMasukWrap').style.display = 'none';
+  document.getElementById('formDaftarWrap').style.display = '';
+  document.getElementById('tabMasuk').classList.remove('aktif');
+  document.getElementById('tabDaftar').classList.add('aktif');
+}
+</script>
+
+</body>
+</html>
